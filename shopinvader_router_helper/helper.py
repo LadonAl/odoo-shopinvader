@@ -11,8 +11,8 @@ from odoo import api, fields, models
 # differently for cache management in tests:
 # (https://github.com/odoo/odoo/blob/18.0/odoo/tests/common.py#L487-L492)
 from odoo.exceptions import AccessDenied, MissingError
+from odoo.fields import Domain
 from odoo.http import content_disposition
-from odoo.osv import expression
 from odoo.tools.safe_eval import safe_eval, time
 
 from .virtual_model import VirtualModel
@@ -75,20 +75,22 @@ class ShopinvaderRouterHelper(VirtualModel):
         record = self.model.browse(record_id).filtered_domain(self.domain)
         if raise_on_missing and not record:
             raise MissingError(
-                self.env._("{model_name}({record_id}) not found").format(
-                    model_name=self.model._name, record_id=record_id
+                self.env._(
+                    "%(model_name)s(%(record_id)s) not found",
+                    model_name=self.model._name,
+                    record_id=record_id,
                 )
             )
         return record
 
     def search(self, domain: list = None) -> Record:
-        domain = expression.AND([self.domain, domain or []])
+        domain = Domain.AND([self.domain, domain or []])
         return self.model.search(domain)
 
     def search_with_count(
         self, domain: list = None, limit=None, offset=None
     ) -> tuple[int, Record]:
-        domain = expression.AND([self.domain, domain or []])
+        domain = Domain.AND([self.domain, domain or []])
         count = self.model.search_count(domain)
         return count, self.model.search(domain, limit=limit, offset=offset)
 
@@ -106,9 +108,10 @@ class ShopinvaderRouterHelper(VirtualModel):
         if not self.get(record.id, False):
             raise AccessDenied(
                 self.env._(
-                    "Cannot create {model_name}(), "
-                    "the record would be outside the domain"
-                ).format(model_name=self.model._name)
+                    "Cannot create %(model_name)s(), "
+                    "the record would be outside the domain",
+                    model_name=self.model._name,
+                )
             )
         return record
 
@@ -122,9 +125,11 @@ class ShopinvaderRouterHelper(VirtualModel):
         if not self.get(record.id, False):
             raise AccessDenied(
                 self.env._(
-                    "Cannot write {model_name}({record_id}), "
-                    "the record would be outside the domain"
-                ).format(model_name=self.model._name, record_id=record_id)
+                    "Cannot write %(model_name)s(%(record_id)s), "
+                    "the record would be outside the domain",
+                    model_name=self.model._name,
+                    record_id=record_id,
+                )
             )
         return record
 
