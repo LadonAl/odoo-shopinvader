@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends
 
 from odoo import api, fields
 
-from odoo.addons.base.models.res_partner import Partner as ResPartner
+from odoo.addons.base.models.res_partner import ResPartner
 from odoo.addons.fastapi.dependencies import (
     authenticated_partner,
     authenticated_partner_env,

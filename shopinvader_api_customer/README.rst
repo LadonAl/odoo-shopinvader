@@ -27,7 +27,7 @@ Shopinvader Api Customer
 |badge1| |badge2| |badge3|
 
 This addon adds a web API to allow your logged-in customer to manage
-their settings as its name, mobile, phone, opt-in, ...
+their settings as its name, phone, opt-in, ...
 
 **Table of contents**
 

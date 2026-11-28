@@ -13,7 +13,6 @@ class Customer(StrictExtendableBaseModel):
     email: str
     name: str | None = None
     phone: str | None = None
-    mobile: str | None = None
     opt_in: bool | None = False
     pricelist_id: int | None = None
     lang_id: int | None = None
@@ -25,7 +24,6 @@ class Customer(StrictExtendableBaseModel):
             email=odoo_rec.email or None,
             name=odoo_rec.name or None,
             phone=odoo_rec.phone or None,
-            mobile=odoo_rec.mobile or None,
             opt_in=not odoo_rec.is_blacklisted,
             pricelist_id=odoo_rec.property_product_pricelist.id,
             lang_id=env["res.lang"]._lang_get(odoo_rec.lang).id,
@@ -39,7 +37,6 @@ class CustomerUpdate(StrictExtendableBaseModel, extra="ignore"):
 
     name: str | None = None
     phone: str | None = None
-    mobile: str | None = None
     opt_in: bool | None = None
     lang_id: int | None = None
 
@@ -53,5 +50,4 @@ class CustomerUpdate(StrictExtendableBaseModel, extra="ignore"):
         return [
             "name",
             "phone",
-            "mobile",
         ]
