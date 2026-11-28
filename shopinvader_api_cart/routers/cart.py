@@ -10,7 +10,6 @@ from fastapi import APIRouter, Depends, Response
 
 from odoo import api, fields
 from odoo.exceptions import MissingError
-from odoo.tools import float_compare
 
 from odoo.addons.base.models.res_partner import ResPartner
 from odoo.addons.fastapi.dependencies import (
@@ -108,12 +107,7 @@ class CartHelper(VirtualModel):
         cart_line.ensure_one()
         delta_qty = sum(t.qty for t in transactions)
         new_qty = cart_line.product_uom_qty + delta_qty
-        if (
-            float_compare(
-                new_qty, 0, precision_rounding=cart_line.product_uom_id.rounding
-            )
-            <= 0
-        ):
+        if cart_line.product_uom_id.compare(new_qty, 0) <= 0:
             return (2, cart_line.id, None)
         vals = {"product_uom_qty": new_qty}
         vals = self._apply_transactions_on_existing_cart_line_prepare_vals(
@@ -165,11 +159,10 @@ class CartHelper(VirtualModel):
     def _prepare_line_from_transactions(
         self, cart: SaleOrder, transactions: list[CartTransaction]
     ):
-        """ """
         delta_qty = sum(t.qty for t in transactions)
         product_id = (transactions[0]).product_id
         product_uom = self.env["product.product"].browse(product_id).uom_id
-        if float_compare(delta_qty, 0, precision_rounding=product_uom.rounding) <= 0:
+        if product_uom.compare(delta_qty, 0) <= 0:
             return None
         vals = {
             # Order in this dict is important and must be kept.

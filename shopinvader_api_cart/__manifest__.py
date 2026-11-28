@@ -3,10 +3,8 @@
 
 {
     "name": "Shopinvader API Cart",
-    "summary": """
-        Cart FastAPI designed to work with the shopinvader-js-cart library
-        see (https://github.com/shopinvader/shopinvader-js-cart)""",
-    "version": "19.0.1.0.0",
+    "summary": "Cart FastAPI designed to work with the shopinvader-js-cart library",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "author": "ACSONE SA/NV",
     "website": "https://github.com/shopinvader/odoo-shopinvader",
@@ -20,7 +18,6 @@
         "shopinvader_api_security_sale",
     ],
     "data": [
-        "security/acl_ir_sequence.xml",
+        "security/ir.access.csv",
     ],
-    "installable": False,
 }
