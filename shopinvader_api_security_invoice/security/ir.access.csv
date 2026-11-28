@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+shopinvader_product_product_access_view,product.product shopinvader user read access,product.product,shopinvader_api_security_invoice.shopinvader_accounting_user_group,r,
+shopinvader_product_template_access_view,product.template shopinvader user read access,product.template,shopinvader_api_security_invoice.shopinvader_accounting_user_group,r,
+shopinvader_uom_uom_access_view,uom.uom shopinvader user read access,uom.uom,shopinvader_api_security_invoice.shopinvader_accounting_user_group,r,
+shopinvader_user_access_own_accounts_rule,shopinvader user can only access its own invoices,account.move,shopinvader_api_security_invoice.shopinvader_accounting_user_group,r,"[('partner_id', '=', authenticated_partner_id)]"
+shopinvader_user_access_own_account_lines_rule,shopinvader user can only access lines of its own invoices,account.move.line,shopinvader_api_security_invoice.shopinvader_accounting_user_group,r,"[('partner_id', '=', authenticated_partner_id)]"
