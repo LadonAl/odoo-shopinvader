@@ -16,7 +16,6 @@ class TestShopinvaderSettingsApiCommon(FastAPITransactionCase):
     @classmethod
     def setUpClass(cls) -> None:
         super().setUpClass()
-        cls.PartnerTitle = cls.env["res.partner.title"]
         cls.User = cls.env["res.users"].with_context(no_reset_password=True)
         cls.user = cls.User.create(
             {
@@ -29,7 +28,6 @@ class TestShopinvaderSettingsApiCommon(FastAPITransactionCase):
         cls.lang_fr = cls.env.ref("base.lang_fr")
         cls.lang_fr.active = True
 
-        cls.partner_title = cls.PartnerTitle.create({"name": "test partner title"})
         cls.default_fastapi_running_user = cls.user
         cls.default_fastapi_router = settings_router
 

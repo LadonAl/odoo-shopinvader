@@ -4,7 +4,7 @@
 {
     "name": "Shopinvader Settings Api",
     "summary": "Adds a service to get commont settings",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "license": "AGPL-3",
     "author": "ACSONE SA/NV",
     "website": "https://github.com/shopinvader/odoo-shopinvader",
@@ -22,5 +22,4 @@
             "pydantic>=2.0.0",
         ]
     },
-    "installable": False,
 }
