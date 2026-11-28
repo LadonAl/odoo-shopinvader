@@ -77,7 +77,6 @@ class TestShopinvaderCustomerApi(FastAPITransactionCase):
     def test_update_customer(self):
         partner = self.test_partner
         data = {
-            "mobile": "54321",
             "lang_id": self.lang_fr.id,
         }
         customer = self._call_test_client(
@@ -85,9 +84,20 @@ class TestShopinvaderCustomerApi(FastAPITransactionCase):
             json=data,
             method="post",
         )
-        self.assertEqual(customer.get("mobile"), data.get("mobile"))
-        self.assertEqual(partner.mobile, data.get("mobile"))
+        # res.partner.mobile is removed from Odoo 19.0
+        self.assertNotIn("mobile", customer)
         self.assertEqual(partner.lang, "fr_FR")
+
+    def test_update_customer_mobile_ignored(self):
+        """A client that still sends mobile is not rejected: it is ignored."""
+        partner = self.test_partner
+        customer = self._call_test_client(
+            "customer",
+            json={"mobile": "54321"},
+            method="post",
+        )
+        self.assertNotIn("mobile", customer)
+        self.assertEqual(partner.phone, "12345")
 
     def test_update_customer_opt_in(self):
         partner = self.test_partner
