@@ -6,7 +6,7 @@
     "summary": """
         Cart FastAPI designed to work with the shopinvader-js-cart library
         see (https://github.com/shopinvader/shopinvader-js-cart)""",
-    "version": "18.0.2.0.0",
+    "version": "19.0.1.0.0",
     "license": "AGPL-3",
     "author": "ACSONE SA/NV",
     "website": "https://github.com/shopinvader/odoo-shopinvader",
@@ -22,5 +22,4 @@
     "data": [
         "security/acl_ir_sequence.xml",
     ],
-    "installable": False,
 }

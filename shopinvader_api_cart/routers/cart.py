@@ -12,7 +12,7 @@ from odoo import api, fields
 from odoo.exceptions import MissingError
 from odoo.tools import float_compare
 
-from odoo.addons.base.models.res_partner import Partner as ResPartner
+from odoo.addons.base.models.res_partner import ResPartner
 from odoo.addons.fastapi.dependencies import (
     authenticated_partner,
     authenticated_partner_env,
@@ -109,7 +109,9 @@ class CartHelper(VirtualModel):
         delta_qty = sum(t.qty for t in transactions)
         new_qty = cart_line.product_uom_qty + delta_qty
         if (
-            float_compare(new_qty, 0, precision_rounding=cart_line.product_uom.rounding)
+            float_compare(
+                new_qty, 0, precision_rounding=cart_line.product_uom_id.rounding
+            )
             <= 0
         ):
             return (2, cart_line.id, None)
