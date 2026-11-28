@@ -26,14 +26,14 @@ class TestSale(FastAPITransactionCase):
             {
                 "name": "Test User Without Rights",
                 "login": "user_no_rights",
-                "groups_id": [(6, 0, [])],
+                "group_ids": [(6, 0, [])],
             }
         )
         user_with_rights = cls.env["res.users"].create(
             {
                 "name": "Test User With Rights",
                 "login": "user_with_rights",
-                "groups_id": [
+                "group_ids": [
                     (
                         6,
                         0,
