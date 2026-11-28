@@ -28,7 +28,6 @@ exclude: |
   ^shopinvader_api_warehouse/|
   ^shopinvader_api_wishlist/|
   ^shopinvader_delivery_state/|
-  ^shopinvader_fastapi_auth_jwt/|
   ^shopinvader_fastapi_auth_partner/|
   ^shopinvader_product_order_mode/|
   ^shopinvader_product_order_mode_on_request/|

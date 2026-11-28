@@ -8,7 +8,7 @@ from fastapi import Depends, HTTPException, Request, Response, status
 
 from odoo.api import Environment
 
-from odoo.addons.base.models.res_partner import Partner
+from odoo.addons.base.models.res_partner import ResPartner
 from odoo.addons.fastapi.dependencies import odoo_env
 from odoo.addons.fastapi_auth_jwt.dependencies import (
     Payload,
@@ -21,12 +21,12 @@ _logger = logging.getLogger(__name__)
 
 def auth_jwt_authenticated_or_anonymous_partner(
     auth_jwt_partner: Annotated[
-        Partner,
+        ResPartner,
         Depends(auth_jwt_optionally_authenticated_partner),
     ],
     env: Annotated[Environment, Depends(odoo_env)],
     request: Request,
-) -> Partner:
+) -> ResPartner:
     if auth_jwt_partner:
         return auth_jwt_partner
     cookie_helper = env["shopinvader_anonymous_partner.cookie.helper"]
@@ -39,7 +39,7 @@ def auth_jwt_authenticated_or_anonymous_partner(
 
 def auth_jwt_authenticated_or_anonymous_partner_autocreate(
     auth_jwt_partner: Annotated[
-        Partner,
+        ResPartner,
         Depends(auth_jwt_optionally_authenticated_partner),
     ],
     payload: Annotated[
@@ -49,7 +49,7 @@ def auth_jwt_authenticated_or_anonymous_partner_autocreate(
     env: Annotated[Environment, Depends(odoo_env)],
     request: Request,
     response: Response,
-) -> Partner:
+) -> ResPartner:
     if auth_jwt_partner:
         return auth_jwt_partner
     cookie_helper = env["shopinvader_anonymous_partner.cookie.helper"]
