@@ -13,6 +13,7 @@ class EndpointRouterContextCase(CommonFastAPIEndpointCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env["fastapi.endpoint"]._load_demo_data()
         cls.user = cls.env.ref("fastapi.my_demo_app_user")
         cls.partner = cls.env["res.partner"].create(
             {
