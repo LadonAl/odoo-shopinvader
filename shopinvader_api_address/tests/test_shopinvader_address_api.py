@@ -21,7 +21,7 @@ class TestShopinvaderAddressApi(FastAPITransactionCase):
             {
                 "name": "Test User",
                 "login": "test_user",
-                "groups_id": [
+                "group_ids": [
                     (
                         6,
                         0,
@@ -42,7 +42,6 @@ class TestShopinvaderAddressApi(FastAPITransactionCase):
                 "zip": "1410",
                 "city": "Waterloo",
                 "country_id": cls.env.ref("base.be").id,
-                "title": cls.env.ref("base.res_partner_title_madam").id,
             }
         )
 
@@ -188,7 +187,6 @@ class TestShopinvaderAddressApi(FastAPITransactionCase):
             "city": "Waterloo",
             "country_id": self.env.ref("base.be").id,
             "street": "test Street",
-            "title_id": self.env.ref("base.res_partner_title_madam").id,
         }
 
         with self._create_test_client(router=address_router) as test_client:
