@@ -6,6 +6,8 @@ from contextlib import contextmanager
 
 import jwt
 
+from odoo.exceptions import AccessError
+
 from odoo.addons.fastapi.tests.common import FastAPITransactionCase
 from odoo.addons.fastapi_auth_jwt.dependencies import auth_jwt_default_validator_name
 
@@ -111,3 +113,26 @@ class SigninCase(FastAPITransactionCase):
                 res = client.post("/signout")
             cookie = res.cookies.get("test_cookie")
             self.assertFalse(cookie)
+
+    def test_access_limited_to_authenticated_partner(self):
+        """The signin group can only work on the authenticated partner (and the
+        partner of the running user), not on any other partner."""
+        own, other = self.env["res.partner"].create(
+            [{"name": "Own partner"}, {"name": "Other partner"}]
+        )
+        env = self.env(
+            user=self.default_fastapi_running_user,
+            context=dict(self.env.context, authenticated_partner_id=own.id),
+        )
+        own_in_env = env["res.partner"].browse(own.id)
+        other_in_env = env["res.partner"].browse(other.id)
+        self.assertEqual(own_in_env.name, "Own partner")
+        own_in_env.write({"name": "Own partner 2"})
+        for operation in ("read", "write", "unlink"):
+            self.assertFalse(other_in_env.has_access(operation), operation)
+        with self.assertRaises(AccessError):
+            other_in_env.read(["name"])
+        with self.assertRaises(AccessError):
+            other_in_env.write({"name": "Other partner 2"})
+        with self.assertRaises(AccessError):
+            other_in_env.unlink()

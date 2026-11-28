@@ -4,7 +4,7 @@
 {
     "name": "Shopinvader Api Signin JWT",
     "summary": """This module adds a signin service with jwt token.""",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "author": "ACSONE SA/NV",
     "website": "https://github.com/shopinvader/odoo-shopinvader",
@@ -15,7 +15,6 @@
     ],
     "data": [
         "security/res_groups.xml",
-        "security/acl_res_partner.xml",
+        "security/ir.access.csv",
     ],
-    "installable": False,
 }

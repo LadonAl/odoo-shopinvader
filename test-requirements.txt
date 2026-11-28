@@ -5,3 +5,10 @@ vcrpy-unittest
 unittest2 # For shopinvader test_controller, which inherits component
 odoo-test-helper
 httpx2  # For FastAPI tests
+odoo-addon-auth_jwt @ git+https://github.com/LadonAl/server-auth.git@20.0-mig-auth_jwt#subdirectory=auth_jwt
+odoo-addon-endpoint_route_handler @ git+https://github.com/LadonAl/web-api.git@20.0-mig-endpoint_route_handler#subdirectory=endpoint_route_handler
+odoo-addon-fastapi @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-fastapi#subdirectory=fastapi
+odoo-addon-fastapi_auth_jwt @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-fastapi_auth_jwt#subdirectory=fastapi_auth_jwt
+odoo-addon-fastapi_endpoint_context @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-fastapi_endpoint_context#subdirectory=fastapi_endpoint_context
+odoo-addon-shopinvader_anonymous_partner @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-shopinvader_anonymous_partner#subdirectory=shopinvader_anonymous_partner
+odoo-addon-shopinvader_router_helper @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-shopinvader_router_helper#subdirectory=shopinvader_router_helper
