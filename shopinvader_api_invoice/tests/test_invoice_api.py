@@ -28,7 +28,7 @@ class TestInvoice(FastAPITransactionCase, InvoiceCaseMixin):
             {
                 "name": "Api User",
                 "login": "user",
-                "groups_id": [
+                "group_ids": [
                     (
                         6,
                         0,
