@@ -14,7 +14,6 @@ from odoo.addons.shopinvader_router_helper import VirtualModel
 from ..schemas import Settings
 from ..schemas.country import Country
 from ..schemas.lang import Lang
-from ..schemas.partner_title import PartnerTitle
 
 settings_router = APIRouter(tags=["settings"])
 
@@ -29,7 +28,6 @@ class SettingsHelper(VirtualModel):
     def _get_settings(self) -> Settings:
         settings = Settings.model_construct(
             countries=self._get_countries(),
-            partner_titles=self._get_partner_titles(),
             langs=self._get_langs(),
         )
         return settings
@@ -43,17 +41,6 @@ class SettingsHelper(VirtualModel):
     def _get_countries_domain(
         self,
     ) -> list:
-        return []
-
-    def _get_partner_titles(self) -> list[PartnerTitle]:
-        return [
-            PartnerTitle.from_res_partner_title(title)
-            for title in self.env["res.partner.title"].search(
-                self._get_partner_title_domain()
-            )
-        ]
-
-    def _get_partner_title_domain(self) -> list:
         return []
 
     def _get_langs(self) -> list[Lang]:

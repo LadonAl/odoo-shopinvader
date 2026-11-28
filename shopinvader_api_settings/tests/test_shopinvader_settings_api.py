@@ -11,11 +11,8 @@ from .common import TestShopinvaderSettingsApiCommon
 class TestShopinvaderSettingsApi(TestShopinvaderSettingsApiCommon):
     def test_get_settings(self):
         settings = self._call_test_client("/settings")
-        partner_titles = settings.get("partner_titles")
-
-        self.assertTrue(partner_titles)
-        self.assertTrue(partner_titles[0].get("id"))
-        self.assertTrue(partner_titles[0].get("name"))
+        # res.partner.title is removed from Odoo 19.0
+        self.assertNotIn("partner_titles", settings)
 
         countries = settings.get("countries")
         self.assertTrue(countries)
