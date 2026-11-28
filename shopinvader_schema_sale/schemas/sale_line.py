@@ -25,7 +25,9 @@ class SaleLine(StrictExtendableBaseModel):
             amount=SaleLineAmount.from_sale_order_line(odoo_rec),
             qty=json_float_round(
                 odoo_rec.product_uom_qty,
-                precision_digits=len(str(odoo_rec.product_uom.rounding).split(".")[1]),
+                precision_digits=len(
+                    str(odoo_rec.product_uom_id.rounding).split(".")[1]
+                ),
             ),
             type=cls._get_sale_line_type(odoo_rec),
         )
