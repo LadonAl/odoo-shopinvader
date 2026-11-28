@@ -40,7 +40,6 @@ exclude: |
   ^shopinvader_sale_channel/|
   ^shopinvader_sale_state/|
   ^shopinvader_schema_address/|
-  ^shopinvader_schema_invoice/|
   ^shopinvader_schema_sale/|
   ^shopinvader_schema_sale_state/|
   # END NOT INSTALLABLE ADDONS
