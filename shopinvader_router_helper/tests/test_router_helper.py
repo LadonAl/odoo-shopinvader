@@ -131,7 +131,7 @@ class RouterHelperCase(CommonFastAPIEndpointCase):
         helper = self.env["shopinvader.router.relations_test.helper"].new(
             {"name": "Test", "partner_id": self.partner_1_1.id}
         )
-        helper.env.cr.clear()
+        helper.env.transaction.clear()
         self.assertEqual(helper.name, "Test")
         self.assertEqual(helper.partner_id, self.partner_1_1)
         self.assertEqual(helper.partner_name, "Partner 1 1")
