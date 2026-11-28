@@ -3,38 +3,37 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 
-from odoo_test_helper import FakeModelLoader
-
 from odoo.addons.shopinvader_api_cart.routers import cart_router
 from odoo.addons.shopinvader_api_cart.tests.common import CommonSaleCart
+from odoo.addons.shopinvader_router_helper.tests.common import load_fake_models
 
 
 class TestSaleCartOption(CommonSaleCart):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.loader = FakeModelLoader(cls.env, cls.__module__)
-        cls.loader.backup_registry()
-
-        from .models import CartHelper, SaleOrderLine
-
-        cls.loader.update_registry((SaleOrderLine, CartHelper))
-
         cls.backup_extendable_registry()
 
         from .schemas import SaleLineOptions  # noqa
 
-        # /!\ THIS IS IMPORTANT when using FakeModelLoader, otherwise we get some
-        # TypeError: super(type, obj): obj must be an instance or subtype of type
-        # when calling schemas super():
-        cls.reset_extendable_registry()
-        cls.init_extendable_registry()
-
     @classmethod
     def tearDownClass(cls):
         cls.restore_extendable_registry()
-        cls.loader.restore_registry()
         super().tearDownClass()
+
+    def setUp(self):
+        super().setUp()
+        from .models import CartHelper, SaleOrderLine
+
+        load_fake_models(self, SaleOrderLine, CartHelper)
+
+        # /!\ THIS IS IMPORTANT: loading models rebuilds the global extendable
+        # registry, so the one of the tests must be initialized after it,
+        # otherwise we get some
+        # TypeError: super(type, obj): obj must be an instance or subtype of type
+        # when calling schemas super():
+        self.reset_extendable_registry()
+        self.init_extendable_registry()
 
     def test_cart_no_options(self) -> None:
         so = self.env["sale.order"]._create_empty_cart(
