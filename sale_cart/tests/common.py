@@ -29,4 +29,3 @@ class SaleCartCommon(TransactionCase):
                 "typology": "cart",
             }
         )
-        cls.payment_method = cls.env.ref("payment.payment_method_ach_direct_debit")
