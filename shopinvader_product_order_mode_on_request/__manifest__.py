@@ -13,4 +13,5 @@
         "sale_cart",
     ],
     "data": [],
+    "installable": False,
 }

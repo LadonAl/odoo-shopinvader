@@ -17,5 +17,5 @@
         "fastapi_auth_partner",
         "shopinvader_anonymous_partner",
     ],
-    "installable": True,
+    "installable": False,
 }

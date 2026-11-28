@@ -18,5 +18,5 @@
         "shopinvader_api_security_sale",
         "extendable_fastapi",
     ],
-    "installable": True,
+    "installable": False,
 }

@@ -20,5 +20,5 @@
         "security/res_groups.xml",
         "security/res_partner.xml",
     ],
-    "installable": True,
+    "installable": False,
 }

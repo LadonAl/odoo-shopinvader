@@ -29,5 +29,5 @@
         "security/acl_sale_order_coupon_points.xml",
         "security/acl_sale_loyalty_reward_wizard.xml",
     ],
-    "installable": True,
+    "installable": False,
 }

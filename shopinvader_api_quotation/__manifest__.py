@@ -12,5 +12,5 @@
         "shopinvader_sale_state",
         "sale_quotation",
     ],
-    "installable": True,
+    "installable": False,
 }

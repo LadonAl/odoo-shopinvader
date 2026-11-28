@@ -14,5 +14,5 @@
         "extendable_fastapi",
         "shopinvader_api_cart",
     ],
-    "installable": True,
+    "installable": False,
 }

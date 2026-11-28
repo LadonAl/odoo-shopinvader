@@ -12,5 +12,5 @@
     "depends": [
         "sale",
     ],
-    "installable": True,
+    "installable": False,
 }

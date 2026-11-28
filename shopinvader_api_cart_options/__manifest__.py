@@ -9,6 +9,6 @@
     "summary": "Add product options to the cart API",
     "depends": ["shopinvader_api_cart"],
     "website": "https://github.com/shopinvader/odoo-shopinvader",
-    "installable": True,
+    "installable": False,
     "license": "AGPL-3",
 }

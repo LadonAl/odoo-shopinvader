@@ -19,6 +19,6 @@
         "security/ir_model_access.xml",
     ],
     "maintainers": ["paradoxxxzero"],
-    "installable": True,
+    "installable": False,
     "license": "AGPL-3",
 }

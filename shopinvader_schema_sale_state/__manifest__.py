@@ -15,5 +15,5 @@
         "shopinvader_schema_sale",
         "shopinvader_sale_state",
     ],
-    "installable": True,
+    "installable": False,
 }

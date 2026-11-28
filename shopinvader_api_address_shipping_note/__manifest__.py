@@ -14,5 +14,5 @@
         "shopinvader_api_address",
         "shopinvader_address_shipping_note",
     ],
-    "installable": True,
+    "installable": False,
 }

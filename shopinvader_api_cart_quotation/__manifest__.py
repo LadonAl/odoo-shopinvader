@@ -11,4 +11,5 @@
     "depends": ["shopinvader_api_quotation", "sale_cart_quotation"],
     "data": [],
     "demo": [],
+    "installable": False,
 }

@@ -14,4 +14,5 @@
         "base",
         "fastapi_endpoint_context",
     ],
+    "installable": False,
 }

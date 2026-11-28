@@ -17,5 +17,5 @@
     "data": [
         "views/sale_view.xml",
     ],
-    "installable": True,
+    "installable": False,
 }

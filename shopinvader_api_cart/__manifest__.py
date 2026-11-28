@@ -22,5 +22,5 @@
     "data": [
         "security/acl_ir_sequence.xml",
     ],
-    "installable": True,
+    "installable": False,
 }

@@ -17,5 +17,5 @@
     "external_dependencies": {
         "python": ["extendable_pydantic>=1.2.0", "pydantic>=2.0.0"],
     },
-    "installable": True,
+    "installable": False,
 }
