@@ -16,4 +16,5 @@
         "shopinvader_address",
     ],
     "external_dependencies": {"python": ["extendable_pydantic>=1.2.0"]},
+    "installable": False,
 }

@@ -11,4 +11,5 @@
     "depends": ["sale", "sales_team", "sale_typology"],
     "data": ["views/sale_order.xml"],
     "demo": [],
+    "installable": False,
 }

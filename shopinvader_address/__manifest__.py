@@ -12,4 +12,5 @@
     "depends": [
         "sale",
     ],
+    "installable": False,
 }

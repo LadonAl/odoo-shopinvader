@@ -10,4 +10,5 @@
     "maintainers": [],
     "website": "https://github.com/shopinvader/odoo-shopinvader",
     "depends": ["queue_job"],
+    "installable": False,
 }

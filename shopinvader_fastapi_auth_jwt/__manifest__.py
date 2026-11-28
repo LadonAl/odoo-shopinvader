@@ -13,4 +13,5 @@
         "fastapi_auth_jwt",
         "shopinvader_anonymous_partner",
     ],
+    "installable": False,
 }

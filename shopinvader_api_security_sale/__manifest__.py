@@ -25,4 +25,5 @@
         "security/rule+acl_sale_order.xml",
         "security/rule+acl_sale_order_line.xml",
     ],
+    "installable": False,
 }

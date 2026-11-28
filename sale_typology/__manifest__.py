@@ -11,4 +11,5 @@
     "website": "https://github.com/shopinvader/odoo-shopinvader",
     "depends": ["sale"],
     "data": [],
+    "installable": False,
 }

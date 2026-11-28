@@ -10,4 +10,5 @@
     "depends": ["shopinvader_api_cart"],
     "website": "https://github.com/shopinvader/odoo-shopinvader",
     "license": "AGPL-3",
+    "installable": False,
 }

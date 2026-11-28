@@ -17,4 +17,5 @@
         "security/res_groups.xml",
         "security/acl_res_partner.xml",
     ],
+    "installable": False,
 }

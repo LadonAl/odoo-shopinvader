@@ -17,4 +17,5 @@
         "product",
     ],
     "data": [],
+    "installable": False,
 }
