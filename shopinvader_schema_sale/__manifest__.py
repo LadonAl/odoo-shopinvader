@@ -5,7 +5,7 @@
 {
     "name": "Shopinvader Schema Sale",
     "summary": "Add schema sale",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "development_status": "Alpha",
     "website": "https://github.com/shopinvader/odoo-shopinvader",
     "author": " Akretion",
@@ -18,5 +18,4 @@
     "external_dependencies": {
         "python": ["extendable_pydantic>=1.2.0", "pydantic>=2.0.0"],
     },
-    "installable": False,
 }
