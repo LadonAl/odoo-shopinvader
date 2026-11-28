@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, Request, Response, status
 
 from odoo import api
 
-from odoo.addons.base.models.res_partner import Partner
+from odoo.addons.base.models.res_partner import ResPartner
 from odoo.addons.fastapi.dependencies import odoo_env
 from odoo.addons.fastapi_auth_jwt.dependencies import (
     Payload,
@@ -51,7 +51,7 @@ def signin_helper(
 @signin_router.post("/signin", status_code=200)
 def signin(
     signin_helper: Annotated[SigninHelper, Depends(signin_helper)],
-    partner: Annotated[Partner, Depends(auth_jwt_optionally_authenticated_partner)],
+    partner: Annotated[ResPartner, Depends(auth_jwt_optionally_authenticated_partner)],
     payload: Annotated[Payload, Depends(auth_jwt_authenticated_payload)],
     response: Response,
     request: Request,
