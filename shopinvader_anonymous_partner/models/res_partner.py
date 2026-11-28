@@ -5,7 +5,7 @@ import secrets
 
 from odoo import api, fields, models
 
-from odoo.addons.base.models.res_partner import Partner as ResPartner
+from odoo.addons.base.models.res_partner import ResPartner
 
 
 class ResPartner(models.Model):
@@ -15,13 +15,10 @@ class ResPartner(models.Model):
         help="Token used to uniquely and securely identify anonymous partners."
     )
 
-    _sql_constraints = [
-        (
-            "anonymous_token_unique",
-            "UNIQUE(anonymous_token)",
-            "This token is already used!",
-        )
-    ]
+    _anonymous_token_unique = models.Constraint(
+        "UNIQUE(anonymous_token)",
+        "This token is already used!",
+    )
 
     @api.model
     def _create_anonymous_partner__token(self):
@@ -31,7 +28,7 @@ class ResPartner(models.Model):
             .sudo()
             .create(
                 {
-                    "name": self.env._("Anonymous (%s)") % (token[:8],),
+                    "name": self.env._("Anonymous (%s)", token[:8]),
                     "anonymous_token": token,
                     "active": False,
                 }
