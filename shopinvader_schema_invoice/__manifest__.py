@@ -4,7 +4,7 @@
 {
     "name": "Shopinvader schema invoice",
     "summary": "Add schema for invoices",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "development_status": "Alpha",
     "website": "https://github.com/shopinvader/odoo-shopinvader",
     "author": " Camptocamp",
@@ -17,5 +17,4 @@
     "external_dependencies": {
         "python": ["extendable_pydantic>=1.2.0", "pydantic>=2.0.0"],
     },
-    "installable": False,
 }

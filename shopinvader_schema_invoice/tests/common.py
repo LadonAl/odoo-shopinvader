@@ -41,6 +41,20 @@ class InvoiceCaseMixin:
         cls.sale_journal = cls.env["account.journal"].create(
             {"name": "Bank", "type": "sale", "code": "sale1"}
         )
+        # no chart of accounts is installed without demo data
+        cls.account_expense = cls.env["account.account"].create(
+            {
+                "name": "test expense",
+                "code": "testexpense",
+                "account_type": "expense",
+            }
+        )
+        cls.product.categ_id = cls.env["product.category"].create(
+            {
+                "name": "test category",
+                "property_account_expense_categ_id": cls.account_expense.id,
+            }
+        )
 
     @classmethod
     def _create_invoice(
