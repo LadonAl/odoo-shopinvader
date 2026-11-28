@@ -31,8 +31,12 @@ class SigninCase(FastAPITransactionCase):
             {
                 "name": "Test User With Rights",
                 "login": "user_with_rights",
-                "groups_id": [(6, 0, [api_signin_jwt_group.id])],
+                "group_ids": [(6, 0, [api_signin_jwt_group.id])],
             }
+        )
+        # base.user_demo is demo data, which is not installed
+        cls.static_user = cls.env["res.users"].create(
+            {"name": "Test Static User", "login": "static_user"}
         )
 
         cls.default_fastapi_running_user = user_with_rights
@@ -68,7 +72,7 @@ class SigninCase(FastAPITransactionCase):
                 "secret_algorithm": "HS256",
                 "secret_key": "thesecret012345678901234567890123456789",
                 "user_id_strategy": "static",
-                "static_user_id": self.env.ref("base.user_demo").id,
+                "static_user_id": self.static_user.id,
                 "partner_id_strategy": "email",
                 "partner_id_required": False,
             }
