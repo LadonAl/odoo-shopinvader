@@ -5,7 +5,7 @@
 {
     "name": "Shopinvader Api Security Sale",
     "summary": "Add security rule to expose sale order",
-    "version": "18.0.1.1.0",
+    "version": "19.0.1.0.0",
     "development_status": "Alpha",
     "category": "Uncategorized",
     "website": "https://github.com/shopinvader/odoo-shopinvader",
@@ -25,5 +25,4 @@
         "security/rule+acl_sale_order.xml",
         "security/rule+acl_sale_order_line.xml",
     ],
-    "installable": False,
 }
