@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2023 ACSONE SA/NV
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
-    <record model="ir.model.access" id="shopinvader_sale_order_line_access_view">
+    <record id="shopinvader_sale_order_line_access_view" model="ir.model.access">
         <field name="name">sale order line shopinvader user access</field>
         <field name="model_id" ref="sale.model_sale_order_line" />
         <field name="group_id" ref="shopinvader_sale_user_group" />
@@ -12,7 +12,7 @@
         <field name="perm_unlink" eval="1" />
     </record>
 
-    <record model="ir.rule" id="shopinvader_user_access_own_sale_lines_rule">
+    <record id="shopinvader_user_access_own_sale_lines_rule" model="ir.rule">
         <field
             name="name"
         >shopinvader user can only access lines of its own sales</field>
