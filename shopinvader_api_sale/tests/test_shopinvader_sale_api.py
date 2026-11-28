@@ -214,3 +214,31 @@ class TestSale(FastAPITransactionCase):
         self.assertEqual(sol["order"]["id"], self.so2.id)
         self.assertEqual(sol["order"]["name"], self.so2.name)
         self.assertEqual(sol["order"]["state"], self.so2.state)
+
+    def test_access_limited_to_authenticated_partner(self):
+        """The orders and lines of other partners are not accessible to the API
+        user, whatever the domain of the router helper (access rows of
+        shopinvader_api_security_sale)."""
+        other = self.env["res.partner"].create({"name": "Other partner"})
+        so_other = self.env["sale.order"].create(
+            {
+                "partner_id": other.id,
+                "order_line": [
+                    (0, 0, {"product_id": self.product_1.id, "product_uom_qty": 1})
+                ],
+            }
+        )
+        env = self.env(
+            user=self.default_fastapi_running_user,
+            context=dict(
+                self.env.context,
+                authenticated_partner_id=self.default_fastapi_authenticated_partner.id,
+            ),
+        )
+        self.assertEqual(env["sale.order"].search([]), self.so1 | self.so2)
+        self.assertEqual(
+            env["sale.order.line"].search([]),
+            self.so1.order_line | self.so2.order_line,
+        )
+        self.assertFalse(so_other.with_env(env).has_access("read"))
+        self.assertFalse(so_other.order_line.with_env(env).has_access("read"))
