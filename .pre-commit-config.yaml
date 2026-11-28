@@ -33,7 +33,6 @@ exclude: |
   ^shopinvader_product_order_mode_on_request/|
   ^shopinvader_router_helper/|
   ^shopinvader_sale_cart/|
-  ^shopinvader_sale_cart_anonymous_partner/|
   ^shopinvader_sale_channel/|
   ^shopinvader_sale_state/|
   ^shopinvader_schema_invoice/|
