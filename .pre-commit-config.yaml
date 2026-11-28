@@ -8,6 +8,7 @@ exclude: |
   ^sale_typology/|
   ^shopinvader_address_shipping_note/|
   ^shopinvader_api_address/|
+  ^shopinvader_anonymous_partner/|
   ^shopinvader_api_address_shipping_note/|
   ^shopinvader_api_cart/|
   ^shopinvader_api_cart_cancel/|
