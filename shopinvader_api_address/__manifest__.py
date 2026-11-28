@@ -4,7 +4,7 @@
 {
     "name": "Shopinvader API Address",
     "summary": "Adds a service to manage shopinvader invoicing and delivery address",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "author": "ACSONE SA/NV,Odoo Community Association (OCA)",
     "website": "https://github.com/shopinvader/odoo-shopinvader",
@@ -15,10 +15,7 @@
         "extendable_fastapi",
     ],
     "data": [
-        "security/acl_res_country.xml",
-        "security/acl_res_lang.xml",
         "security/res_groups.xml",
-        "security/res_partner.xml",
+        "security/ir.access.csv",
     ],
-    "installable": False,
 }

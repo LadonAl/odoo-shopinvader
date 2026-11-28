@@ -368,3 +368,48 @@ class TestShopinvaderAddressApi(FastAPITransactionCase):
         )
         self.assertEqual(new_address.name, data.get("name"))
         self.assertEqual(new_address.street, data.get("street"))
+
+    def test_access_limited_to_authenticated_partner_and_children(self):
+        """The address group can only read and write the authenticated partner and
+        its children, never delete, and no other partner (the routers create
+        addresses with sudo)."""
+        user = self.env["res.users"].create(
+            {
+                "name": "Address API User",
+                "login": "address_api_user",
+                "group_ids": [
+                    (
+                        6,
+                        0,
+                        [
+                            self.env.ref(
+                                "shopinvader_api_address.shopinvader_address_user_group"
+                            ).id,
+                            self.env.ref(
+                                "shopinvader_api_security_sale.shopinvader_sale_user_group"
+                            ).id,
+                        ],
+                    )
+                ],
+            }
+        )
+        own = self.test_partner
+        child = self.env["res.partner"].create(
+            {"name": "Child", "parent_id": own.id, "type": "delivery"}
+        )
+        other = self.env["res.partner"].create({"name": "Other partner"})
+        env = self.env(
+            user=user,
+            context=dict(self.env.context, authenticated_partner_id=own.id),
+        )
+        Partner = env["res.partner"]
+        for record in own | child:
+            for operation in ("read", "write"):
+                self.assertTrue(record.with_env(env).has_access(operation), operation)
+            self.assertFalse(record.with_env(env).has_access("unlink"))
+        for operation in ("read", "write", "unlink"):
+            self.assertFalse(other.with_env(env).has_access(operation), operation)
+        self.assertTrue(Partner.has_access("create"))
+        # settings models are readable
+        self.assertTrue(env["res.country"].search_count([]))
+        self.assertTrue(env["res.lang"].search_count([]))

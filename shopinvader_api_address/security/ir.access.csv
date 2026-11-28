@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+shopinvader_res_country_access_view,res.country shopinvader user read access,res.country,shopinvader_api_security_sale.shopinvader_sale_user_group,r,
+shopinvader_res_lang_access_view,res.lang shopinvader user read access,res.lang,shopinvader_api_security_sale.shopinvader_sale_user_group,r,
+shopinvader_address_res_partner_access,Shopinvader Address: user read/write/create own partner,res.partner,shopinvader_address_user_group,cru,"['|', ('user_ids', '=', user.id), ('id', '=', authenticated_partner_id)]"
+shopinvader_address_res_partner_rule,Shopinvader Address Endpoint rule: res partner,res.partner,shopinvader_address_user_group,cru,"[('parent_id', '=', authenticated_partner_id)]"
