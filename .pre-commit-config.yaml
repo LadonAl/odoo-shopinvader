@@ -6,6 +6,7 @@ exclude: |
   ^sale_cart_step/|
   ^sale_quotation/|
   ^shopinvader_address/|
+  ^sale_typology/|
   ^shopinvader_address_shipping_note/|
   ^shopinvader_anonymous_partner/|
   ^shopinvader_api_address/|
