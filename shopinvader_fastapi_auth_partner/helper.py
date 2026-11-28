@@ -5,7 +5,7 @@
 from odoo import models
 
 
-class AuthService(models.AbstractModel):
+class AuthService(models.TransientModel):
     _inherit = "fastapi.auth.service"
 
     def _set_auth_cookie(self, auth_partner, request, response):
