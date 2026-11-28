@@ -119,11 +119,10 @@ class TestShopinvaderAnonymousPartner(TransactionCase):
 
 
 class TestShopinvaderAnonymousPartnerEndToEnd(HttpCase):
-    readonly_enabled = False
-
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.set_registry_readonly_mode(False)
         cls.env = cls.env(
             context=dict(
                 cls.env.context,
@@ -146,7 +145,7 @@ class TestShopinvaderAnonymousPartnerEndToEnd(HttpCase):
         # get with cookie
         resp = self.url_open(
             "/test/anonymous_partner_get",
-            headers={"Cookie": f"{COOKIE_NAME}={token}"},
+            cookies={COOKIE_NAME: token},
         )
         resp.raise_for_status()
         self.assertEqual(int(resp.text), partner_id)

@@ -7,7 +7,7 @@ from datetime import datetime
 
 from odoo import api, models
 
-from odoo.addons.base.models.res_partner import Partner as ResPartner
+from odoo.addons.base.models.res_partner import ResPartner
 
 COOKIE_NAME = "shopinvader-anonymous-partner"
 COOKIE_MAX_AGE = 86400 * 365
