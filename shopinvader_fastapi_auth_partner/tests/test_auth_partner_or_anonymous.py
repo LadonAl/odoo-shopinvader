@@ -10,7 +10,7 @@ from fastapi import Depends, FastAPI, status
 
 from odoo import tests
 
-from odoo.addons.base.models.res_partner import Partner
+from odoo.addons.base.models.res_partner import ResPartner
 from odoo.addons.fastapi_auth_partner.tests.test_auth import CommonTestAuth
 from odoo.addons.shopinvader_fastapi_auth_partner.dependencies import (
     auth_partner_authenticated_or_anonymous_partner,
@@ -23,7 +23,7 @@ app = FastAPI()
 @app.get("/test/shopinvader_auth_partner_or_anonymous")
 def shopinvader_auth_partner_or_anonymous(
     partner: Annotated[
-        Partner,
+        ResPartner,
         Depends(auth_partner_authenticated_or_anonymous_partner),
     ],
 ):
@@ -33,7 +33,7 @@ def shopinvader_auth_partner_or_anonymous(
 @app.get("/test/shopinvader_auth_partner_or_anonymous_autocreate")
 def shopinvader_auth_partner_or_anonymous_autocreate(
     partner: Annotated[
-        Partner,
+        ResPartner,
         Depends(auth_partner_authenticated_or_anonymous_partner_autocreate),
     ],
 ):
