@@ -30,3 +30,7 @@ odoo-addon-shopinvader_anonymous_partner @ git+https://github.com/LadonAl/odoo-s
 odoo-addon-endpoint_route_handler @ git+https://github.com/LadonAl/web-api.git@20.0-mig-endpoint_route_handler#subdirectory=endpoint_route_handler
 odoo-addon-fastapi @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-fastapi#subdirectory=fastapi
 odoo-addon-fastapi_endpoint_context @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-fastapi_endpoint_context#subdirectory=fastapi_endpoint_context
+odoo-addon-sale_cart @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-sale_cart#subdirectory=sale_cart
+odoo-addon-sale_typology @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-sale_typology#subdirectory=sale_typology
+odoo-addon-shopinvader_anonymous_partner @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-shopinvader_anonymous_partner#subdirectory=shopinvader_anonymous_partner
+odoo-addon-shopinvader_sale_cart @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-shopinvader_sale_cart#subdirectory=shopinvader_sale_cart

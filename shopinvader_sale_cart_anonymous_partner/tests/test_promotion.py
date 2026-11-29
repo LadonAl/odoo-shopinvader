@@ -9,6 +9,8 @@ from odoo.addons.shopinvader_anonymous_partner.models.cookie_helper import COOKI
 
 
 class PartnerPromotionCase(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
