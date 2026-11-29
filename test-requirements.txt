@@ -5,3 +5,4 @@ vcrpy-unittest
 unittest2 # For shopinvader test_controller, which inherits component
 odoo-test-helper
 httpx2  # For FastAPI tests
+odoo-addon-sale_typology @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-sale_typology#subdirectory=sale_typology
