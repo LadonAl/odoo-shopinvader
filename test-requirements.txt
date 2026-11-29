@@ -5,12 +5,12 @@ vcrpy-unittest
 unittest2 # For shopinvader test_controller, which inherits component
 odoo-test-helper
 httpx2  # For FastAPI tests
-odoo-addon-extendable @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-extendable#subdirectory=extendable
-odoo-addon-pydantic @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-pydantic#subdirectory=pydantic
-odoo-addon-extendable_fastapi @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-extendable_fastapi#subdirectory=extendable_fastapi
-odoo-addon-fastapi_endpoint_context @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-fastapi_endpoint_context#subdirectory=fastapi_endpoint_context
-odoo-addon-sale_discount_display_amount @ git+https://github.com/LadonAl/sale-workflow.git@19.0-mig-sale_discount_display_amount#subdirectory=sale_discount_display_amount
-odoo-addon-auth_jwt @ git+https://github.com/OCA/server-auth.git@refs/pull/844/head#subdirectory=auth_jwt
-odoo-addon-fastapi_auth_jwt @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-fastapi_auth_jwt#subdirectory=fastapi_auth_jwt
-odoo-addon-auth_partner @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-auth_partner#subdirectory=auth_partner
-odoo-addon-fastapi_auth_partner @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-fastapi_auth_partner#subdirectory=fastapi_auth_partner
+odoo-addon-extendable @ git+https://github.com/LadonAl/rest-framework.git@19.0#subdirectory=extendable
+odoo-addon-pydantic @ git+https://github.com/LadonAl/rest-framework.git@19.0#subdirectory=pydantic
+odoo-addon-extendable_fastapi @ git+https://github.com/LadonAl/rest-framework.git@19.0#subdirectory=extendable_fastapi
+odoo-addon-fastapi_endpoint_context @ git+https://github.com/LadonAl/rest-framework.git@19.0#subdirectory=fastapi_endpoint_context
+odoo-addon-sale_discount_display_amount @ git+https://github.com/LadonAl/sale-workflow.git@19.0#subdirectory=sale_discount_display_amount
+odoo-addon-auth_jwt @ git+https://github.com/LadonAl/server-auth.git@19.0#subdirectory=auth_jwt
+odoo-addon-fastapi_auth_jwt @ git+https://github.com/LadonAl/rest-framework.git@19.0#subdirectory=fastapi_auth_jwt
+odoo-addon-auth_partner @ git+https://github.com/LadonAl/rest-framework.git@19.0#subdirectory=auth_partner
+odoo-addon-fastapi_auth_partner @ git+https://github.com/LadonAl/rest-framework.git@19.0#subdirectory=fastapi_auth_partner
