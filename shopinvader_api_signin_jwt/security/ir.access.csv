@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+shopinvader_signin_res_partner_access,"Shopinvader Signin: user read/write/create partners",res.partner,shopinvader_signin_user_group,crud,"['|', ('user_ids', '=', user.id), ('id', '=', authenticated_partner_id)]"
