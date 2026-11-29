@@ -5,15 +5,15 @@ vcrpy-unittest
 unittest2 # For shopinvader test_controller, which inherits component
 odoo-test-helper
 httpx2  # For FastAPI tests
-odoo-addon-extendable @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-extendable#subdirectory=extendable
-odoo-addon-pydantic @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-pydantic#subdirectory=pydantic
-odoo-addon-endpoint_route_handler @ git+https://github.com/LadonAl/web-api.git@20.0-mig-endpoint_route_handler#subdirectory=endpoint_route_handler
-odoo-addon-fastapi @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-fastapi#subdirectory=fastapi
-odoo-addon-sale_discount_display_amount @ git+https://github.com/LadonAl/sale-workflow.git@20.0-mig-sale_discount_display_amount#subdirectory=sale_discount_display_amount
-odoo-addon-auth_jwt @ git+https://github.com/LadonAl/server-auth.git@20.0-mig-auth_jwt#subdirectory=auth_jwt
-odoo-addon-fastapi_auth_jwt @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-fastapi_auth_jwt#subdirectory=fastapi_auth_jwt
-odoo-addon-fastapi_endpoint_context @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-fastapi_endpoint_context#subdirectory=fastapi_endpoint_context
-odoo-addon-auth_partner @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-auth_partner#subdirectory=auth_partner
-odoo-addon-extendable_fastapi @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-extendable_fastapi#subdirectory=extendable_fastapi
-odoo-addon-fastapi_auth_partner @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-fastapi_auth_partner#subdirectory=fastapi_auth_partner
-odoo-addon-server_environment @ git+https://github.com/OCA/server-env.git@refs/pull/307/head#subdirectory=server_environment
+odoo-addon-extendable @ git+https://github.com/LadonAl/rest-framework.git@20.0#subdirectory=extendable
+odoo-addon-pydantic @ git+https://github.com/LadonAl/rest-framework.git@20.0#subdirectory=pydantic
+odoo-addon-endpoint_route_handler @ git+https://github.com/LadonAl/web-api.git@20.0#subdirectory=endpoint_route_handler
+odoo-addon-fastapi @ git+https://github.com/LadonAl/rest-framework.git@20.0#subdirectory=fastapi
+odoo-addon-sale_discount_display_amount @ git+https://github.com/LadonAl/sale-workflow.git@20.0#subdirectory=sale_discount_display_amount
+odoo-addon-auth_jwt @ git+https://github.com/LadonAl/server-auth.git@20.0#subdirectory=auth_jwt
+odoo-addon-fastapi_auth_jwt @ git+https://github.com/LadonAl/rest-framework.git@20.0#subdirectory=fastapi_auth_jwt
+odoo-addon-fastapi_endpoint_context @ git+https://github.com/LadonAl/rest-framework.git@20.0#subdirectory=fastapi_endpoint_context
+odoo-addon-auth_partner @ git+https://github.com/LadonAl/rest-framework.git@20.0#subdirectory=auth_partner
+odoo-addon-extendable_fastapi @ git+https://github.com/LadonAl/rest-framework.git@20.0#subdirectory=extendable_fastapi
+odoo-addon-fastapi_auth_partner @ git+https://github.com/LadonAl/rest-framework.git@20.0#subdirectory=fastapi_auth_partner
+odoo-addon-server_environment @ git+https://github.com/LadonAl/server-env.git@20.0#subdirectory=server_environment
