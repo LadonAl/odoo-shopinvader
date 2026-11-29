@@ -24,3 +24,7 @@ odoo-addon-auth_jwt @ git+https://github.com/OCA/server-auth.git@refs/pull/844/h
 odoo-addon-fastapi_auth_jwt @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-fastapi_auth_jwt#subdirectory=fastapi_auth_jwt
 odoo-addon-shopinvader_anonymous_partner @ git+https://github.com/LadonAl/odoo-shopinvader.git@19.0-mig-shopinvader_anonymous_partner#subdirectory=shopinvader_anonymous_partner
 odoo-addon-fastapi_endpoint_context @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-fastapi_endpoint_context#subdirectory=fastapi_endpoint_context
+odoo-addon-sale_cart @ git+https://github.com/LadonAl/odoo-shopinvader.git@19.0-mig-sale_cart#subdirectory=sale_cart
+odoo-addon-sale_typology @ git+https://github.com/LadonAl/odoo-shopinvader.git@19.0-mig-sale_typology#subdirectory=sale_typology
+odoo-addon-shopinvader_anonymous_partner @ git+https://github.com/LadonAl/odoo-shopinvader.git@19.0-mig-shopinvader_anonymous_partner#subdirectory=shopinvader_anonymous_partner
+odoo-addon-shopinvader_sale_cart @ git+https://github.com/LadonAl/odoo-shopinvader.git@19.0-mig-shopinvader_sale_cart#subdirectory=shopinvader_sale_cart
