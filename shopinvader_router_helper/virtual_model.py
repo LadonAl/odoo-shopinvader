@@ -1,9 +1,10 @@
 # Copyright 2026 Akretion (http://www.akretion.com).
 # @author Florian Mounier <florian.mounier@akretion.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
-from odoo import models
+from odoo import api, models
 from odoo.fields import Field
 from odoo.orm.environments import Transaction
+from odoo.orm.identifiers import NewId
 
 # Add a way to flag virtual fields as virtual
 Field._virtual = False
@@ -23,6 +24,18 @@ class VirtualModel(models.AbstractModel):
     _register = False
     _abstract = True
     _virtual = True
+
+    @api.model
+    @api.private
+    def new(self, values=None, origin=None, ref=None):
+        # Core 20.0 asserts that abstract models are not instantiated. A
+        # virtual model is abstract on purpose (no table, only in-memory
+        # records), so this is BaseModel.new() without that assertion.
+        if origin is not None:
+            origin = origin.id
+        record = self.browse((NewId(origin, ref),))
+        record._update_cache(values or {}, validate=False)
+        return record
 
     def _post_model_setup__(self):
         rv = super()._post_model_setup__()
@@ -60,3 +73,16 @@ def invalidate_field_data(self):
 
 
 Transaction.invalidate_field_data = invalidate_field_data
+
+# Patch Transaction._reset_registry_change: the registry is set up again, which
+# replaces the fields the virtual data belongs to, and core asserts that the
+# transaction has no field data left
+transaction_reset_registry_change = Transaction._reset_registry_change
+
+
+def _reset_registry_change(self):
+    self.field_data.clear()
+    return transaction_reset_registry_change(self)
+
+
+Transaction._reset_registry_change = _reset_registry_change

@@ -12,7 +12,7 @@ from odoo import api, fields, models
 # (https://github.com/odoo/odoo/blob/18.0/odoo/tests/common.py#L487-L492)
 from odoo.exceptions import AccessDenied, MissingError
 from odoo.fields import Domain
-from odoo.http import content_disposition
+from odoo.http.stream import content_disposition
 from odoo.tools.safe_eval import safe_eval, time
 
 from .virtual_model import VirtualModel
@@ -83,12 +83,12 @@ class ShopinvaderRouterHelper(VirtualModel):
             )
         return record
 
-    def search(self, domain: list = None) -> Record:
+    def search(self, domain: list | None = None) -> Record:
         domain = Domain.AND([self.domain, domain or []])
         return self.model.search(domain)
 
     def search_with_count(
-        self, domain: list = None, limit=None, offset=None
+        self, domain: list | None = None, limit=None, offset=None
     ) -> tuple[int, Record]:
         domain = Domain.AND([self.domain, domain or []])
         count = self.model.search_count(domain)

@@ -5,7 +5,7 @@
 {
     "name": "Shopinvader Router Helper",
     "summary": "Standard helper for shopinvader routers",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Tools",
     "website": "https://github.com/shopinvader/odoo-shopinvader",
     "author": " Akretion",
@@ -14,5 +14,4 @@
         "base",
         "fastapi_endpoint_context",
     ],
-    "installable": False,
 }
