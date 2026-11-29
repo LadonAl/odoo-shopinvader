@@ -534,3 +534,36 @@ class TestSaleCart(CommonSaleCart):
                     self.assertEqual(response.status_code, status.HTTP_201_CREATED)
                     self.assertTrue(capt.records[-1].id > so.id)
             self.assertEqual(len(capt.records), 4)
+
+    def test_other_partner_cart_not_accessible(self) -> None:
+        """The API group only reaches the carts of the authenticated partner."""
+        partner = self.default_fastapi_authenticated_partner
+        other_partner = self.env["res.partner"].create({"name": "Other partner"})
+        other_cart = self.env["sale.order"]._create_empty_cart(other_partner.id)
+        own_cart = self.env["sale.order"]._create_empty_cart(partner.id)
+        api_env = self.env(
+            user=self.default_fastapi_running_user,
+            context=dict(self.env.context, authenticated_partner_id=partner.id),
+        )
+        self.assertEqual(own_cart.with_env(api_env).name, own_cart.name)
+        with self.assertRaises(AccessError):
+            other_cart.with_env(api_env).read(["name"])
+        with self.assertRaises(AccessError):
+            other_cart.with_env(api_env).write({"client_order_ref": "hacked"})
+
+    def test_other_partner_cart_not_reachable_through_the_api(self) -> None:
+        other_partner = self.env["res.partner"].create({"name": "Other partner"})
+        other_cart = self.env["sale.order"]._create_empty_cart(other_partner.id)
+        data = {
+            "transactions": [
+                {"uuid": self.trans_uuid_1, "product_id": self.product_1.id, "qty": 1}
+            ]
+        }
+        with self._create_test_client(router=cart_router) as test_client:
+            response: Response = test_client.get(f"/{other_cart.uuid}")
+            self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+            # the transactions go to a cart of the authenticated partner
+            response = test_client.post(f"/{other_cart.uuid}/sync", json=data)
+            self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+            self.assertNotEqual(response.json()["id"], other_cart.id)
+        self.assertFalse(other_cart.order_line)
