@@ -5,10 +5,8 @@
 
 {
     "name": "Shopinvader Auth Partner authentication for FastAPI endpoints",
-    "summary": """
-        Provide Partner and Anonymous Partner authentication to FastAPI routes.
-    """,
-    "version": "19.0.1.0.0",
+    "summary": "Partner and Anonymous Partner authentication to FastAPI routes.",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "author": "Akretion",
     "maintainers": [],
@@ -17,5 +15,4 @@
         "fastapi_auth_partner",
         "shopinvader_anonymous_partner",
     ],
-    "installable": False,
 }

@@ -34,6 +34,7 @@ odoo-addon-sale_cart @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-
 odoo-addon-sale_typology @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-sale_typology#subdirectory=sale_typology
 odoo-addon-shopinvader_anonymous_partner @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-shopinvader_anonymous_partner#subdirectory=shopinvader_anonymous_partner
 odoo-addon-shopinvader_sale_cart @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-shopinvader_sale_cart#subdirectory=shopinvader_sale_cart
+odoo-addon-auth_partner @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-auth_partner#subdirectory=auth_partner
 odoo-addon-endpoint_route_handler @ git+https://github.com/LadonAl/web-api.git@20.0-mig-endpoint_route_handler#subdirectory=endpoint_route_handler
 odoo-addon-extendable @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-extendable#subdirectory=extendable
 odoo-addon-extendable_fastapi @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-extendable_fastapi#subdirectory=extendable_fastapi
@@ -62,3 +63,6 @@ odoo-addon-shopinvader_schema_sale @ git+https://github.com/LadonAl/odoo-shopinv
 odoo-addon-fastapi_endpoint_context @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-fastapi_endpoint_context#subdirectory=fastapi_endpoint_context
 odoo-addon-shopinvader_anonymous_partner @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-shopinvader_anonymous_partner#subdirectory=shopinvader_anonymous_partner
 odoo-addon-shopinvader_router_helper @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-shopinvader_router_helper#subdirectory=shopinvader_router_helper
+odoo-addon-fastapi_auth_partner @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-fastapi_auth_partner#subdirectory=fastapi_auth_partner
+odoo-addon-server_environment @ git+https://github.com/OCA/server-env.git@refs/pull/307/head#subdirectory=server_environment
+odoo-addon-shopinvader_anonymous_partner @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-shopinvader_anonymous_partner#subdirectory=shopinvader_anonymous_partner
