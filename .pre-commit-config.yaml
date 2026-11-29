@@ -10,7 +10,6 @@ exclude: |
   ^shopinvader_api_cart_options/|
   ^shopinvader_api_cart_quotation/|
   ^shopinvader_api_cart_step/|
-  ^shopinvader_api_invoice/|
   ^shopinvader_api_lead/|
   ^shopinvader_api_mass_mailing/|
   ^shopinvader_api_quotation/|
