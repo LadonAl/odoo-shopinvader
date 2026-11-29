@@ -13,3 +13,5 @@ odoo-addon-extendable @ git+https://github.com/LadonAl/rest-framework.git@20.0-m
 odoo-addon-pydantic @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-pydantic#subdirectory=pydantic
 odoo-addon-endpoint_route_handler @ git+https://github.com/LadonAl/web-api.git@20.0-mig-endpoint_route_handler#subdirectory=endpoint_route_handler
 odoo-addon-fastapi @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-fastapi#subdirectory=fastapi
+odoo-addon-sale_cart @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-sale_cart#subdirectory=sale_cart
+odoo-addon-sale_typology @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-sale_typology#subdirectory=sale_typology
