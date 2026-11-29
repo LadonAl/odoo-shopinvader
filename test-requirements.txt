@@ -9,3 +9,5 @@ odoo-addon-sale_typology @ git+https://github.com/LadonAl/odoo-shopinvader.git@2
 odoo-addon-extendable @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-extendable#subdirectory=extendable
 odoo-addon-pydantic @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-pydantic#subdirectory=pydantic
 odoo-addon-shopinvader_address @ git+https://github.com/LadonAl/odoo-shopinvader.git@20.0-mig-shopinvader_address#subdirectory=shopinvader_address
+odoo-addon-extendable @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-extendable#subdirectory=extendable
+odoo-addon-pydantic @ git+https://github.com/LadonAl/rest-framework.git@20.0-mig-pydantic#subdirectory=pydantic
