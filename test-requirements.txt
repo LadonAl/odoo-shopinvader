@@ -60,3 +60,8 @@ odoo-addon-fastapi_auth_jwt @ git+https://github.com/LadonAl/rest-framework.git@
 odoo-addon-fastapi_endpoint_context @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-fastapi_endpoint_context#subdirectory=fastapi_endpoint_context
 odoo-addon-shopinvader_anonymous_partner @ git+https://github.com/LadonAl/odoo-shopinvader.git@19.0-mig-shopinvader_anonymous_partner#subdirectory=shopinvader_anonymous_partner
 odoo-addon-shopinvader_router_helper @ git+https://github.com/LadonAl/odoo-shopinvader.git@19.0-mig-shopinvader_router_helper#subdirectory=shopinvader_router_helper
+odoo-addon-auth_partner @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-auth_partner#subdirectory=auth_partner
+odoo-addon-extendable @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-extendable#subdirectory=extendable
+odoo-addon-extendable_fastapi @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-extendable_fastapi#subdirectory=extendable_fastapi
+odoo-addon-fastapi_auth_partner @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-fastapi_auth_partner#subdirectory=fastapi_auth_partner
+odoo-addon-shopinvader_anonymous_partner @ git+https://github.com/LadonAl/odoo-shopinvader.git@19.0-mig-shopinvader_anonymous_partner#subdirectory=shopinvader_anonymous_partner
