@@ -21,7 +21,7 @@ class TestShopinvaderAddressApi(FastAPITransactionCase):
             {
                 "name": "Test User",
                 "login": "test_user",
-                "groups_id": [
+                "group_ids": [
                     (
                         6,
                         0,
@@ -42,7 +42,6 @@ class TestShopinvaderAddressApi(FastAPITransactionCase):
                 "zip": "1410",
                 "city": "Waterloo",
                 "country_id": cls.env.ref("base.be").id,
-                "title": cls.env.ref("base.res_partner_title_madam").id,
             }
         )
 
@@ -75,7 +74,8 @@ class TestShopinvaderAddressApi(FastAPITransactionCase):
         self.assertEqual(address.get("city"), self.test_partner.city)
         self.assertEqual(address.get("country_id"), self.test_partner.country_id.id)
         self.assertEqual(address.get("id"), self.test_partner.id)
-        self.assertEqual(address.get("title_id"), self.test_partner.title.id)
+        # res.partner.title is removed from Odoo 19.0
+        self.assertNotIn("title_id", address)
 
         with self._create_test_client(router=address_router) as test_client:
             response: Response = test_client.get(
@@ -99,7 +99,8 @@ class TestShopinvaderAddressApi(FastAPITransactionCase):
         self.assertEqual(address.get("city"), self.test_partner.city)
         self.assertEqual(address.get("country_id"), self.test_partner.country_id.id)
         self.assertEqual(address.get("id"), self.test_partner.id)
-        self.assertEqual(address.get("title_id"), self.test_partner.title.id)
+        # res.partner.title is removed from Odoo 19.0
+        self.assertNotIn("title_id", address)
 
     def test_get_delivery_address(self):
         """
@@ -188,7 +189,6 @@ class TestShopinvaderAddressApi(FastAPITransactionCase):
             "city": "Waterloo",
             "country_id": self.env.ref("base.be").id,
             "street": "test Street",
-            "title_id": self.env.ref("base.res_partner_title_madam").id,
         }
 
         with self._create_test_client(router=address_router) as test_client:
@@ -270,6 +270,38 @@ class TestShopinvaderAddressApi(FastAPITransactionCase):
 
         address_odoo = self.env["res.partner"].browse(address.get("id"))
         self.assertEqual(address_odoo.type, "delivery")
+
+    def test_removed_fields_ignored(self):
+        """A client that still sends mobile and title_id is not rejected: they
+        are ignored, and they are not in the responses"""
+        removed = {"mobile": "54321", "title_id": 1}
+        data = {
+            "name": "test Addr",
+            "street": "test Street",
+            "zip": "5000",
+            "city": "Namur",
+            "country_id": self.env.ref("base.be").id,
+        }
+        with self._create_test_client(router=address_router) as test_client:
+            response: Response = test_client.post(
+                "/addresses/delivery", json=dict(data, **removed)
+            )
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.text)
+        address = response.json()
+        self.assertNotIn("mobile", address)
+        self.assertNotIn("title_id", address)
+        self.assertEqual(address.get("street"), "test Street")
+
+        with self._create_test_client(router=address_router) as test_client:
+            response: Response = test_client.post(
+                f"/addresses/delivery/{address['id']}",
+                json=dict(data, street="test Street2", **removed),
+            )
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.text)
+        address = response.json()
+        self.assertNotIn("mobile", address)
+        self.assertNotIn("title_id", address)
+        self.assertEqual(address.get("street"), "test Street2")
 
     def test_delete_delivery_address(self):
         """
