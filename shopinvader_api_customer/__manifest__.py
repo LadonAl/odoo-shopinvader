@@ -4,7 +4,7 @@
 {
     "name": "Shopinvader Api Customer",
     "summary": "Adds service to manage shopinvader customer",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "license": "AGPL-3",
     "author": "ACSONE SA/NV,Odoo Community Association (OCA),"
     "Odoo Community Association (OCA)",
@@ -17,5 +17,4 @@
         "product",
     ],
     "data": [],
-    "installable": False,
 }
