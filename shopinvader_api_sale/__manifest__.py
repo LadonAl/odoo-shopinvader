@@ -6,7 +6,7 @@
 {
     "name": "Shopinvader API Sale",
     "summary": "Sale FastApi for exposing sale order",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "development_status": "Alpha",
     "category": "Uncategorized",
     "website": "https://github.com/shopinvader/odoo-shopinvader",
@@ -18,5 +18,4 @@
         "shopinvader_api_security_sale",
         "extendable_fastapi",
     ],
-    "installable": False,
 }
