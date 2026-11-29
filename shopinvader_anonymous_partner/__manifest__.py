@@ -4,11 +4,10 @@
 {
     "name": "Shopinvader Anonymous Partner",
     "summary": "Manage anonymous partners with a cookie.",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "license": "LGPL-3",
     "author": "ACSONE SA/NV",
     "maintainers": [],
     "website": "https://github.com/shopinvader/odoo-shopinvader",
     "depends": ["queue_job"],
-    "installable": False,
 }
