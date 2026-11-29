@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+shopinvader_product_product_access_view,product.product shopinvader user read access,product.product,shopinvader_api_security_sale.shopinvader_sale_user_group,r,
+shopinvader_product_template_access_view,product.template shopinvader user read access,product.template,shopinvader_api_security_sale.shopinvader_sale_user_group,r,
+shopinvader_re_access_view,res.currency shopinvader user read access,res.currency,shopinvader_api_security_sale.shopinvader_sale_user_group,r,
+shopinvader_uom_uom_access_view,uom.uom shopinvader user read access,uom.uom,shopinvader_api_security_sale.shopinvader_sale_user_group,r,
+shopinvader_mail_message_subtype_access_view,mail.message.subtype shopinvader user read access,mail.message.subtype,shopinvader_api_security_sale.shopinvader_sale_user_group,r,
+shopinvader_user_access_own_sales_rule,shopinvader user can only access its own sales,sale.order,shopinvader_api_security_sale.shopinvader_sale_user_group,cru,"[('partner_id', '=', authenticated_partner_id)]"
+shopinvader_user_access_own_sale_lines_rule,shopinvader user can only access lines of its own sales,sale.order.line,shopinvader_api_security_sale.shopinvader_sale_user_group,crud,"[('order_partner_id', '=', authenticated_partner_id)]"
