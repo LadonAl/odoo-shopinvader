@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 
 from odoo import tests
 
-from odoo.addons.base.models.res_partner import Partner
+from odoo.addons.base.models.res_partner import ResPartner
 from odoo.addons.fastapi.dependencies import odoo_env
 from odoo.addons.fastapi_auth_jwt.dependencies import auth_jwt_default_validator_name
 from odoo.addons.shopinvader_fastapi_auth_jwt.dependencies import (
@@ -24,7 +24,7 @@ app = FastAPI()
 @app.get("/test/shopinvader_auth_jwt_or_anonymous")
 def shopinvader_auth_jwt_or_anonymous(
     partner: Annotated[
-        Partner,
+        ResPartner,
         Depends(auth_jwt_authenticated_or_anonymous_partner),
     ],
 ):
@@ -34,7 +34,7 @@ def shopinvader_auth_jwt_or_anonymous(
 @app.get("/test/shopinvader_auth_jwt_or_anonymous_autocreate")
 def shopinvader_auth_jwt_or_anonymous_autocreate(
     partner: Annotated[
-        Partner,
+        ResPartner,
         Depends(auth_jwt_authenticated_or_anonymous_partner_autocreate),
     ],
 ):

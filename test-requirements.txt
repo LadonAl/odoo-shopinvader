@@ -20,3 +20,6 @@ odoo-addon-sale_discount_display_amount @ git+https://github.com/LadonAl/sale-wo
 odoo-addon-sale_typology @ git+https://github.com/LadonAl/odoo-shopinvader.git@19.0-mig-sale_typology#subdirectory=sale_typology
 odoo-addon-shopinvader_address @ git+https://github.com/LadonAl/odoo-shopinvader.git@19.0-mig-shopinvader_address#subdirectory=shopinvader_address
 odoo-addon-shopinvader_schema_address @ git+https://github.com/LadonAl/odoo-shopinvader.git@19.0-mig-shopinvader_schema_address#subdirectory=shopinvader_schema_address
+odoo-addon-auth_jwt @ git+https://github.com/OCA/server-auth.git@refs/pull/844/head#subdirectory=auth_jwt
+odoo-addon-fastapi_auth_jwt @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-fastapi_auth_jwt#subdirectory=fastapi_auth_jwt
+odoo-addon-shopinvader_anonymous_partner @ git+https://github.com/LadonAl/odoo-shopinvader.git@19.0-mig-shopinvader_anonymous_partner#subdirectory=shopinvader_anonymous_partner
