@@ -23,3 +23,4 @@ odoo-addon-shopinvader_schema_address @ git+https://github.com/LadonAl/odoo-shop
 odoo-addon-auth_jwt @ git+https://github.com/OCA/server-auth.git@refs/pull/844/head#subdirectory=auth_jwt
 odoo-addon-fastapi_auth_jwt @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-fastapi_auth_jwt#subdirectory=fastapi_auth_jwt
 odoo-addon-shopinvader_anonymous_partner @ git+https://github.com/LadonAl/odoo-shopinvader.git@19.0-mig-shopinvader_anonymous_partner#subdirectory=shopinvader_anonymous_partner
+odoo-addon-fastapi_endpoint_context @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-fastapi_endpoint_context#subdirectory=fastapi_endpoint_context
